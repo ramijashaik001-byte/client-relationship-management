@@ -10,32 +10,32 @@ client = TestClient(app)
 
 def test_create_api_key_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'Test Mock Data Value', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'})
+    obj_in = APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'testprefix', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'})
     db_obj = APIKeyService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
     assert db_obj.name == 'Test Mock Data Value'
-    assert db_obj.prefix == 'Test Mock Data Value'
+    assert db_obj.prefix == 'testprefix'
     assert db_obj.hashed_key == 'Test Mock Data Value'
     assert db_obj.is_active == True
 
 def test_read_api_key_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'Test Mock Data Value', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'})
-    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'Test Mock Data Value', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
+    obj_in = APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'testprefix', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'})
+    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'testprefix', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
     fetched = APIKeyService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_api_key_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'Test Mock Data Value', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
+    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'testprefix', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
     obj_update = APIKeyUpdate(name='Modified String Value')
     updated = APIKeyService.update(db_session, id=db_obj.id, obj_in=obj_update)
     assert updated.name == 'Modified String Value'
 
 def test_delete_api_key_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'Test Mock Data Value', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
+    db_obj = APIKeyService.create(db_session, obj_in=APIKeyCreate(**{'name': 'Test Mock Data Value', 'prefix': 'testprefix', 'hashed_key': 'Test Mock Data Value', 'client_id': 1, 'is_active': True, 'expires_at': '2026-08-31T12:00:00'}))
     deleted = APIKeyService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None

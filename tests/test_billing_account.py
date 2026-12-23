@@ -10,33 +10,33 @@ client = TestClient(app)
 
 def test_create_billing_account_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-5555', 'currency': 'Test Mock Data Value', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'})
+    obj_in = BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-5555', 'currency': 'USD', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'})
     db_obj = BillingAccountService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
     assert db_obj.account_number == 'ACC-BILLING_ACCOUNT-5555'
-    assert db_obj.currency == 'Test Mock Data Value'
+    assert db_obj.currency == 'USD'
     assert db_obj.status == 'Test Mock Data Value'
     assert db_obj.payment_terms_days == 1
     assert db_obj.tax_exemption_code == 'Test Mock Data Value'
 
 def test_read_billing_account_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-5555', 'currency': 'Test Mock Data Value', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'})
-    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-READ-TEST', 'currency': 'Test Mock Data Value', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
+    obj_in = BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-5555', 'currency': 'USD', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'})
+    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-READ-TEST', 'currency': 'USD', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
     fetched = BillingAccountService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_billing_account_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-UPDATE-TEST', 'currency': 'Test Mock Data Value', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
+    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-UPDATE-TEST', 'currency': 'USD', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
     obj_update = BillingAccountUpdate(currency='Modified String Value')
     updated = BillingAccountService.update(db_session, id=db_obj.id, obj_in=obj_update)
     assert updated.currency == 'Modified String Value'
 
 def test_delete_billing_account_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-DEL-TEST', 'currency': 'Test Mock Data Value', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
+    db_obj = BillingAccountService.create(db_session, obj_in=BillingAccountCreate(**{'client_id': 1, 'account_number': 'ACC-BILLING_ACCOUNT-DEL-TEST', 'currency': 'USD', 'status': 'Test Mock Data Value', 'payment_terms_days': 1, 'tax_exemption_code': 'Test Mock Data Value'}))
     deleted = BillingAccountService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None

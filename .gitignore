@@ -8,3 +8,6 @@ storage/
 .env
 
 # Git ignore patterns for local databases
+.venv/
+venv/
+*.bak

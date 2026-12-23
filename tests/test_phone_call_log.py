@@ -10,32 +10,32 @@ client = TestClient(app)
 
 def test_create_phone_call_log_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'Test Mock Data Value', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'})
+    obj_in = PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'inbound', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'})
     db_obj = PhoneCallLogService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
     assert db_obj.caller_id == 1
-    assert db_obj.call_direction == 'Test Mock Data Value'
+    assert db_obj.call_direction == 'inbound'
     assert db_obj.notes == 'Test Mock Data Value'
     assert db_obj.call_duration_seconds == 1
 
 def test_read_phone_call_log_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'Test Mock Data Value', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'})
-    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'Test Mock Data Value', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
+    obj_in = PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'inbound', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'})
+    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'inbound', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
     fetched = PhoneCallLogService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_phone_call_log_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'Test Mock Data Value', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
-    obj_update = PhoneCallLogUpdate(call_direction='Modified String Value')
+    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'inbound', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
+    obj_update = PhoneCallLogUpdate(call_direction='outbound')
     updated = PhoneCallLogService.update(db_session, id=db_obj.id, obj_in=obj_update)
-    assert updated.call_direction == 'Modified String Value'
+    assert updated.call_direction == 'outbound'
 
 def test_delete_phone_call_log_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'Test Mock Data Value', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
+    db_obj = PhoneCallLogService.create(db_session, obj_in=PhoneCallLogCreate(**{'client_id': 1, 'caller_id': 1, 'call_direction': 'inbound', 'notes': 'Test Mock Data Value', 'call_duration_seconds': 1, 'scheduled_at': '2026-08-31T12:00:00', 'completed_at': '2026-08-31T12:00:00'}))
     deleted = PhoneCallLogService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None

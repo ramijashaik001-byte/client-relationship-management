@@ -10,12 +10,12 @@ client = TestClient(app)
 
 def test_create_integration_log_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'Test Mock Data Value', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1})
+    obj_in = IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'outbound', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1})
     db_obj = IntegrationLogService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
     assert db_obj.endpoint == 'Test Mock Data Value'
-    assert db_obj.direction == 'Test Mock Data Value'
+    assert db_obj.direction == 'outbound'
     assert db_obj.status_code == 1
     assert db_obj.payload_preview == 'Test Mock Data Value'
     assert db_obj.response_preview == 'Test Mock Data Value'
@@ -23,21 +23,21 @@ def test_create_integration_log_service(db_session: Session):
 
 def test_read_integration_log_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'Test Mock Data Value', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1})
-    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'Test Mock Data Value', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
+    obj_in = IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'outbound', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1})
+    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'outbound', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
     fetched = IntegrationLogService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_integration_log_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'Test Mock Data Value', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
+    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'outbound', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
     obj_update = IntegrationLogUpdate(endpoint='Modified String Value')
     updated = IntegrationLogService.update(db_session, id=db_obj.id, obj_in=obj_update)
     assert updated.endpoint == 'Modified String Value'
 
 def test_delete_integration_log_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'Test Mock Data Value', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
+    db_obj = IntegrationLogService.create(db_session, obj_in=IntegrationLogCreate(**{'setup_id': 1, 'endpoint': 'Test Mock Data Value', 'direction': 'outbound', 'status_code': 1, 'payload_preview': 'Test Mock Data Value', 'response_preview': 'Test Mock Data Value', 'duration_ms': 1}))
     deleted = IntegrationLogService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None

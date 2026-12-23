@@ -10,33 +10,33 @@ client = TestClient(app)
 
 def test_create_payment_method_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'Test Mock Data Value', 'provider': 'Test Mock Data Value', 'last_four': 'Test Mock Data Value', 'expires_at': 'Test Mock Data Value', 'is_default': True})
+    obj_in = PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'credit_card', 'provider': 'Visa', 'last_four': '4242', 'expires_at': '12/2028', 'is_default': True})
     db_obj = PaymentMethodService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
-    assert db_obj.method_type == 'Test Mock Data Value'
-    assert db_obj.provider == 'Test Mock Data Value'
-    assert db_obj.last_four == 'Test Mock Data Value'
-    assert db_obj.expires_at == 'Test Mock Data Value'
+    assert db_obj.method_type == 'credit_card'
+    assert db_obj.provider == 'Visa'
+    assert db_obj.last_four == '4242'
+    assert db_obj.expires_at == '12/2028'
     assert db_obj.is_default == True
 
 def test_read_payment_method_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'Test Mock Data Value', 'provider': 'Test Mock Data Value', 'last_four': 'Test Mock Data Value', 'expires_at': 'Test Mock Data Value', 'is_default': True})
-    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'Test Mock Data Value', 'provider': 'Test Mock Data Value', 'last_four': 'Test Mock Data Value', 'expires_at': 'Test Mock Data Value', 'is_default': True}))
+    obj_in = PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'credit_card', 'provider': 'Visa', 'last_four': '4242', 'expires_at': '12/2028', 'is_default': True})
+    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'credit_card', 'provider': 'Visa', 'last_four': '4242', 'expires_at': '12/2028', 'is_default': True}))
     fetched = PaymentMethodService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_payment_method_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'Test Mock Data Value', 'provider': 'Test Mock Data Value', 'last_four': 'Test Mock Data Value', 'expires_at': 'Test Mock Data Value', 'is_default': True}))
-    obj_update = PaymentMethodUpdate(method_type='Modified String Value')
+    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'credit_card', 'provider': 'Visa', 'last_four': '4242', 'expires_at': '12/2028', 'is_default': True}))
+    obj_update = PaymentMethodUpdate(method_type='debit_card')
     updated = PaymentMethodService.update(db_session, id=db_obj.id, obj_in=obj_update)
-    assert updated.method_type == 'Modified String Value'
+    assert updated.method_type == 'debit_card'
 
 def test_delete_payment_method_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'Test Mock Data Value', 'provider': 'Test Mock Data Value', 'last_four': 'Test Mock Data Value', 'expires_at': 'Test Mock Data Value', 'is_default': True}))
+    db_obj = PaymentMethodService.create(db_session, obj_in=PaymentMethodCreate(**{'billing_account_id': 1, 'method_type': 'credit_card', 'provider': 'Visa', 'last_four': '4242', 'expires_at': '12/2028', 'is_default': True}))
     deleted = PaymentMethodService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None

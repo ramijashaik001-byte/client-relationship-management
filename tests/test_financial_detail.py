@@ -10,7 +10,7 @@ client = TestClient(app)
 
 def test_create_financial_detail_service(db_session: Session):
     """Tests direct creation of database records via Service CRUD."""
-    obj_in = FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'Test Mock Data Value', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'})
+    obj_in = FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'USD', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'})
     db_obj = FinancialDetailService.create(db_session, obj_in=obj_in)
     assert db_obj is not None
     assert db_obj.id is not None
@@ -18,27 +18,27 @@ def test_create_financial_detail_service(db_session: Session):
     assert db_obj.annual_revenue == 99.9
     assert db_obj.assets == 99.9
     assert db_obj.net_income == 99.9
-    assert db_obj.currency == 'Test Mock Data Value'
+    assert db_obj.currency == 'USD'
     assert db_obj.is_audited == True
     assert db_obj.auditor_name == 'Test Mock Data Value'
 
 def test_read_financial_detail_service(db_session: Session):
     """Tests direct read operations via Service CRUD."""
-    obj_in = FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'Test Mock Data Value', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'})
-    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'Test Mock Data Value', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
+    obj_in = FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'USD', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'})
+    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'USD', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
     fetched = FinancialDetailService.get_by_id(db_session, id=db_obj.id)
     assert fetched.id == db_obj.id
 
 def test_update_financial_detail_service(db_session: Session):
     """Tests updates applied directly through database ORM layer."""
-    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'Test Mock Data Value', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
-    obj_update = FinancialDetailUpdate(currency='Modified String Value')
+    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'USD', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
+    obj_update = FinancialDetailUpdate(currency='EUR')
     updated = FinancialDetailService.update(db_session, id=db_obj.id, obj_in=obj_update)
-    assert updated.currency == 'Modified String Value'
+    assert updated.currency == 'EUR'
 
 def test_delete_financial_detail_service(db_session: Session):
     """Tests Soft Deletion of database records."""
-    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'Test Mock Data Value', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
+    db_obj = FinancialDetailService.create(db_session, obj_in=FinancialDetailCreate(**{'client_id': 1, 'fiscal_year': 1, 'annual_revenue': 99.9, 'assets': 99.9, 'net_income': 99.9, 'currency': 'USD', 'is_audited': True, 'auditor_name': 'Test Mock Data Value'}))
     deleted = FinancialDetailService.delete(db_session, id=db_obj.id)
     assert deleted.is_deleted is True
     assert deleted.deleted_at is not None
